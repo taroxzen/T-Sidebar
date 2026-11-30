@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T-Sidebar — Ayarlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="brand"><img class="brand-logo" src="../icons/icon48.png" alt=""><span class="label" data-i18n="brandConfig">T-SIDEBAR / AYARLAR</span></div>
+      <div class="head-right">
+        <a class="gh-link" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer" data-i18n-title="developerLink" data-i18n-aria-label="developerLink" title="GELİŞTİRİCİ: TAROXZEN" aria-label="GELİŞTİRİCİ: TAROXZEN">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+        </a>
+        <span class="head-status"><span class="dot" aria-hidden="true"></span><span class="label" data-i18n="darkOled">KOYU / OLED</span></span>
+        <span class="label" data-i18n="langLabel">DİL</span>
+        <div class="seg lang" id="lang-seg">
+          <button type="button" data-lang="tr">TR</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="metric">
+      <span class="label" data-i18n="configuredSites">AYARLANAN SİTELER</span>
+      <div class="hero" id="count">00</div>
+    </section>
+
+    <section class="folders-section">
+      <div class="list-head">
+        <span class="label" data-i18n="folders">KLASÖRLER</span>
+        <span class="label" id="folder-count">00</span>
+      </div>
+      <form id="folder-form">
+        <div class="field">
+          <label class="label" for="new-folder" data-i18n="newFolder">YENİ KLASÖR</label>
+          <input id="new-folder" type="text" maxlength="60" data-i18n-placeholder="folderHint" placeholder="KLASÖR OLUŞTUR, SONRA AŞAĞIDAN SİTE ATA.">
+        </div>
+        <button class="primary" type="submit" data-i18n="add">EKLE</button>
+      </form>
+      <div class="status" id="folder-status"></div>
+      <div id="folder-list"></div>
+    </section>
+
+    <section class="add">
+      <span class="label" data-i18n="newEntry">YENİ GİRİŞ</span>
+      <form id="add-form">
+        <div class="field">
+          <label class="label" for="new-url">URL</label>
+          <input id="new-url" type="url" placeholder="https://example.com" required>
+        </div>
+        <div class="field">
+          <label class="label" for="new-title" data-i18n="name">AD</label>
+          <input id="new-title" type="text" data-i18n-placeholder="optional" placeholder="İSTEĞE BAĞLI">
+        </div>
+        <div class="field small">
+          <label class="label" for="new-mode" data-i18n="view">GÖRÜNÜM</label>
+          <select id="new-mode">
+            <option value="desktop" data-i18n="modeDesktopFull">MASAÜSTÜ</option>
+            <option value="mobile" data-i18n="modeMobileFull">MOBİL</option>
+          </select>
+        </div>
+        <div class="field small">
+          <label class="label" for="new-folder-select" data-i18n="folder">KLASÖR</label>
+          <select id="new-folder-select"></select>
+        </div>
+        <button class="primary" type="submit" data-i18n="add">EKLE</button>
+      </form>
+      <div class="status" id="add-status"></div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-head">
+        <span class="label" data-i18n="savedList">KAYITLI SİTELER</span>
+        <div class="tools">
+          <button id="export" class="ghost" data-i18n="export">DIŞA AKTAR</button>
+          <label class="file ghost"><span data-i18n="import">İÇE AKTAR</span><input id="import" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="status" id="list-status"></div>
+      <div id="list"></div>
+    </section>
+
+    <footer class="dev">
+      <span class="label" data-i18n="developer">GELİŞTİRİCİ</span>
+      <a class="dev-link" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer">TAROXZEN <span aria-hidden="true">↗</span></a>
+      <span class="label dev-version">T-SIDEBAR / V1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="browser-api.js"></script>
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

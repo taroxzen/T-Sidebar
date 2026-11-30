@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
+.vscode/
+
+# Logs and dependencies
+*.log
+node_modules/
+
+# Local archives
+*.tmp

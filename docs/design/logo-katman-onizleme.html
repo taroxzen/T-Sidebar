@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 — Katman · son seçim</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 40px 32px; background: #08080A; color: #E8E8EC; font-family: Inter, "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 6px; font-size: 26px; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0 0 28px; color: #8E8E96; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .panel { border: 1px solid #26262B; border-radius: 20px; padding: 24px; background: #111114; }
+  .panel.light { background: #F2F2F4; border-color: #D8D8DC; color: #141416; }
+  .panel svg { width: 220px; height: 220px; display: block; }
+  .label { margin-top: 12px; font-size: 13px; font-weight: 600; }
+  .note { margin-top: 4px; font-size: 12px; color: #77777F; }
+  .light .note { color: #66666E; }
+</style>
+</head>
+<body>
+<h1>02 — Katman</h1>
+<p>Seçilen tasarım · koyu zemin ve şeffaf zemin görünümü</p>
+<div class="row">
+  <div class="panel">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <rect width="512" height="512" rx="96" fill="#0A0A0B"/>
+      <circle cx="256" cy="256" r="176" fill="none" stroke="#242428" stroke-width="2"/>
+      <path d="M256 44 L468 256 L256 468 L44 256 Z" fill="#E8E8EC"/>
+      <path d="M256 88 L424 256 L256 424 L88 256 Z" fill="#0A0A0B"/>
+      <path d="M256 132 L380 256 L256 380 L132 256 Z" fill="#8E8E96"/>
+      <path d="M256 168 L344 256 L256 344 L168 256 Z" fill="#E8E8EC"/>
+    </svg>
+    <div class="label">Siyah zemin</div>
+    <div class="note">logo-katman.svg</div>
+  </div>
+  <div class="panel light">
+    <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+      <path d="M256 44 L468 256 L256 468 L44 256 Z" fill="#E8E8EC"/>
+      <path d="M256 88 L424 256 L256 424 L88 256 Z" fill="#0A0A0B"/>
+      <path d="M256 132 L380 256 L256 380 L132 256 Z" fill="#8E8E96"/>
+      <path d="M256 168 L344 256 L256 344 L168 256 Z" fill="#E8E8EC"/>
+    </svg>
+    <div class="label">Şeffaf zemin</div>
+    <div class="note">logo-katman-seffaf.svg</div>
+  </div>
+</div>
+</body>
+</html>

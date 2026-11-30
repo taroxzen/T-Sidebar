@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo örnekleri — siyah / gri</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 48px 32px 64px;
+    background: #08080A;
+    color: #E8E8EC;
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+  }
+  header { max-width: 1100px; margin: 0 auto 36px; }
+  h1 { margin: 0 0 8px; font-size: 28px; font-weight: 600; letter-spacing: -0.02em; }
+  p { margin: 0; color: #8E8E96; font-size: 14px; }
+  .grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+  }
+  .card {
+    background: #111114;
+    border: 1px solid #26262B;
+    border-radius: 20px;
+    padding: 20px;
+    text-align: center;
+  }
+  .card svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto 16px; }
+  .name { font-size: 14px; font-weight: 600; }
+  .desc { margin-top: 4px; font-size: 12px; color: #77777F; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo konseptleri</h1>
+  <p>Minimalist geometrik · siyah ve gri · koyu zemin</p>
+</header>
+<div class="grid">
+
+  <div class="card">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Diyafram">
+      <defs><clipPath id="c1"><circle cx="100" cy="100" r="66"/></clipPath></defs>
+      <rect width="200" height="200" rx="36" fill="#0A0A0B"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#242428" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="66" fill="none" stroke="#34343A" stroke-width="1.5"/>
+      <g clip-path="url(#c1)"><g transform="translate(100 100)" stroke="#0A0A0B" stroke-width="4" stroke-linejoin="round">
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#E8E8EC"/>
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#9A9AA2" transform="rotate(60)"/>
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#D2D2D8" transform="rotate(120)"/>
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#77777F" transform="rotate(180)"/>
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#B6B6BE" transform="rotate(240)"/>
+        <path d="M0 -66 L57 -33 L0 0 Z" fill="#8E8E96" transform="rotate(300)"/>
+      </g></g>
+      <circle cx="100" cy="100" r="17" fill="#0A0A0B" stroke="#E8E8EC" stroke-width="2"/>
+      <circle cx="100" cy="100" r="6" fill="#E8E8EC"/>
+    </svg>
+    <div class="name">01 — Diyafram</div>
+    <div class="desc">Altı parça, merkez odak</div>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Katman">
+      <rect width="200" height="200" rx="36" fill="#0A0A0B"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#242428" stroke-width="1.5"/>
+      <path d="M100 22 L178 100 L100 178 L22 100 Z" fill="#E8E8EC"/>
+      <path d="M100 44 L156 100 L100 156 L44 100 Z" fill="#0A0A0B"/>
+      <path d="M100 66 L134 100 L100 134 L66 100 Z" fill="#8E8E96"/>
+      <path d="M100 84 L116 100 L100 116 L84 100 Z" fill="#E8E8EC"/>
+    </svg>
+    <div class="name">02 — Katman</div>
+    <div class="desc">İç içe baklava, derinlik</div>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Yıldız">
+      <rect width="200" height="200" rx="36" fill="#0A0A0B"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#242428" stroke-width="1.5"/>
+      <path d="M38 38 L88 38 L100 88 L112 38 L162 38 L112 100 L162 162 L112 162 L100 112 L88 162 L38 162 L88 100 Z" fill="#E8E8EC"/>
+      <path d="M100 74 L126 100 L100 126 L74 100 Z" fill="#0A0A0B"/>
+      <circle cx="100" cy="100" r="8" fill="#8E8E96"/>
+    </svg>
+    <div class="name">03 — Yıldız</div>
+    <div class="desc">Keskin hatlar, güçlü form</div>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Hilal">
+      <rect width="200" height="200" rx="36" fill="#0A0A0B"/>
+      <circle cx="100" cy="100" r="76" fill="none" stroke="#242428" stroke-width="1.5"/>
+      <circle cx="100" cy="100" r="62" fill="#E8E8EC"/>
+      <circle cx="128" cy="82" r="56" fill="#0A0A0B"/>
+      <circle cx="60" cy="138" r="11" fill="#9A9AA2"/>
+      <circle cx="138" cy="142" r="5" fill="#77777F"/>
+    </svg>
+    <div class="name">04 — Hilal</div>
+    <div class="desc">Negatif alan, yumuşak kontrast</div>
+  </div>
+
+</div>
+</body>
+</html>

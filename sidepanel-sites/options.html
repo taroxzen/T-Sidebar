@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SideBar Sites — Ayarlar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="head">
+      <div class="brand"><span class="dot"></span><span class="label" data-i18n="brandConfig">KENAR ÇUBUĞU / AYARLAR</span></div>
+      <div class="head-right">
+        <span class="label" data-i18n="darkOled">KOYU / OLED</span>
+        <span class="label" data-i18n="langLabel">DİL</span>
+        <div class="seg lang" id="lang-seg">
+          <button type="button" data-lang="en">EN</button>
+          <button type="button" data-lang="tr">TR</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="metric">
+      <span class="label" data-i18n="configuredSites">YAPILANDIRILAN SİTELER</span>
+      <div class="hero" id="count">00</div>
+    </section>
+
+    <section class="add">
+      <span class="label" data-i18n="newEntry">YENİ GİRİŞ</span>
+      <form id="add-form">
+        <div class="field">
+          <label class="label" for="new-url">URL</label>
+          <input id="new-url" type="url" placeholder="https://example.com" required>
+        </div>
+        <div class="field">
+          <label class="label" for="new-title" data-i18n="name">AD</label>
+          <input id="new-title" type="text" data-i18n-placeholder="optional" placeholder="İSTEĞE BAĞLI">
+        </div>
+        <div class="field small">
+          <label class="label" for="new-mode" data-i18n="view">GÖRÜNÜM</label>
+          <select id="new-mode">
+            <option value="desktop">PC</option>
+            <option value="mobile">MOB</option>
+          </select>
+        </div>
+        <button class="primary" type="submit" data-i18n="add">EKLE</button>
+      </form>
+      <div class="status" id="add-status"></div>
+    </section>
+
+    <section class="list-section">
+      <div class="list-head">
+        <span class="label" data-i18n="saved">KAYITLI</span>
+        <div class="tools">
+          <button id="export" class="ghost" data-i18n="export">DIŞA AKTAR</button>
+          <label class="file ghost"><span data-i18n="import">İÇE AKTAR</span><input id="import" type="file" accept=".json,application/json" hidden></label>
+        </div>
+      </div>
+      <div class="status" id="list-status"></div>
+      <div id="list"></div>
+    </section>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

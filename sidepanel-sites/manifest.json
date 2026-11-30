@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "SideBar Sites",
+  "version": "1.0.0",
+  "description": "Save sites in a browser side panel and open each one in mobile or desktop view.",
+  "minimum_chrome_version": "114",
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "tabs",
+    "system.display",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;"
+  },
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "SideBar Sites" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "options_page": "options.html",
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open SideBar Sites panel"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T-Sidebar — Siteler yan panelinde</title>
+  <meta name="description" content="T-Sidebar: Chrome ve Brave için MV3 uzantısı. Siteleri yan panelde logo olarak kaydet, masaüstü veya mobil görünümde aç. Yeni pencere yok.">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="T-Sidebar — Siteler yan panelinde">
+  <meta property="og:description" content="Siteleri yan panelde kaydet. PC veya mobil görünümde aç. Yeni pencere yok.">
+  <link rel="icon" href="icons/icon48.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #000;
+      --surface: #111;
+      --surface-raised: #1a1a1a;
+      --border: #222;
+      --border-visible: #333;
+      --text-disabled: #666;
+      --text-secondary: #999;
+      --text-primary: #e8e8e8;
+      --text-display: #fff;
+      --accent: #d71921;
+      --ease: cubic-bezier(.25, .1, .25, 1);
+      --mono: 'Space Mono', monospace;
+      --display: 'Doto', 'Space Mono', monospace;
+      --sans: 'Space Grotesk', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--black);
+      color: var(--text-primary);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+    img { max-width: 100%; }
+
+    :focus-visible {
+      outline: 1px solid var(--text-display);
+      outline-offset: 3px;
+    }
+
+    ::selection { background: var(--text-display); color: var(--black); }
+
+    .label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .mono { font-family: var(--mono); }
+    .dim { color: var(--text-disabled); }
+    .white { color: var(--text-display); }
+
+    .dot-grid {
+      background-image: radial-gradient(circle, var(--border-visible) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+
+    .shell {
+      width: min(1200px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--surface-raised);
+      border: 1px solid var(--border-visible);
+      flex: 0 0 auto;
+    }
+    .mark img { width: 18px; height: 18px; display: block; }
+
+    /* ---- Header ---- */
+    .site-head {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(0, 0, 0, .88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .site-head .shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+    .site-brand { display: flex; align-items: center; gap: 10px; }
+    .site-brand .label { color: var(--text-display); }
+    .site-nav { display: flex; align-items: center; gap: 28px; }
+    .site-nav a {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--text-secondary);
+      transition: color 180ms var(--ease);
+    }
+    .site-nav a:hover { color: var(--text-display); }
+    .site-nav .nav-gh { color: var(--text-display); }
+
+    /* ---- Buttons ---- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border: 1px solid var(--border-visible);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: color 180ms var(--ease), border-color 180ms var(--ease), background 180ms var(--ease);
+    }
+    .btn:hover { color: var(--text-display); border-color: var(--text-primary); }
+    .btn.primary { background: var(--text-display); color: var(--black); border-color: var(--text-display); }
+    .btn.primary:hover { background: var(--text-primary); border-color: var(--text-primary); color: var(--black); }
+
+    /* ---- Hero ---- */
+    .hero { padding: 112px 0 80px; position: relative; overflow: hidden; }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto auto;
+      width: 420px;
+      height: 420px;
+      opacity: .45;
+      pointer-events: none;
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 14px 14px;
+      mask-image: radial-gradient(circle at 70% 40%, #000 10%, transparent 70%);
+    }
+    .hero-inner { position: relative; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: 24px 0 0;
+      font-family: var(--display);
+      font-size: clamp(64px, 12vw, 144px);
+      font-weight: 400;
+      line-height: .92;
+      letter-spacing: -.04em;
+      color: var(--text-display);
+    }
+    h1 .dot { display: inline-block; width: 14px; height: 14px; vertical-align: baseline; margin-left: 8px; }
+    .tagline {
+      max-width: 620px;
+      margin: 32px 0 0;
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 300;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 32px;
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ---- Mockups ---- */
+    .showcase {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      padding-bottom: 112px;
+    }
+    .mock {
+      border: 1px solid var(--border-visible);
+      background: var(--surface);
+      overflow: hidden;
+    }
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-raised);
+    }
+    .chrome-dots { display: flex; gap: 5px; }
+    .chrome-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-visible); }
+    .mock-url {
+      flex: 1;
+      margin-left: 8px;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-disabled);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mock-caption {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .mock-stage { display: flex; height: 420px; }
+    .mock-page {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+      opacity: .55;
+    }
+    .mock-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 12px 12px;
+      opacity: .5;
+    }
+    .mock-page .bar { height: 6px; background: var(--border-visible); margin-bottom: 12px; border-radius: 2px; }
+    .mock-page .bar.w1 { width: 70%; }
+    .mock-page .bar.w2 { width: 90%; }
+    .mock-page .bar.w3 { width: 45%; }
+    .mock-page .bar.w4 { width: 60%; margin-top: 32px; }
+
+    .panel { width: 280px; flex: 0 0 280px; display: flex; flex-direction: column; min-height: 0; background: var(--black); }
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; }
+    .panel-brand { display: flex; align-items: center; gap: 8px; }
+    .panel-brand img { width: 16px; height: 16px; border-radius: 3px; }
+    .panel-add { padding: 3px 7px; border: 1px solid var(--border-visible); border-radius: 999px; }
+    .panel-metric { position: relative; padding: 20px 12px 16px; }
+    .panel-count {
+      font-family: var(--display);
+      font-size: 52px;
+      line-height: 1;
+      color: var(--text-display);
+    }
+    .panel-filter { margin: 0 12px 12px; padding: 6px 8px; border-bottom: 1px solid var(--border-visible); }
+    .panel-list { flex: 1; min-height: 0; overflow: hidden; border-top: 1px solid var(--border); }
+    .site {
+      display: grid;
+      grid-template-columns: 22px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .site img { width: 20px; height: 20px; object-fit: contain; }
+    .site .st { font-size: 12px; color: var(--text-primary); }
+    .site .sh { font-family: var(--mono); font-size: 9px; color: var(--text-disabled); }
+    .tag {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .04em;
+      padding: 2px 5px;
+      border: 1px solid var(--border-visible);
+      border-radius: 3px;
+      color: var(--text-secondary);
+    }
+    .tag.mob { background: var(--text-display); color: var(--black); border-color: var(--text-display); }
+    .panel-footer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .viewer-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .viewer-bar .label { font-size: 9px; }
+    .viewer-bar span.title { flex: 1; min-width: 60px; }
+    .viewer-body { position: relative; flex: 1; min-height: 0; display: grid; place-items: center; padding: 16px; }
+    .viewer-body::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+      background-size: 12px 12px;
+      opacity: .6;
+    }
+    .mini-site {
+      position: relative;
+      width: 100%;
+      border: 1px solid var(--border-visible);
+      background: var(--surface);
+      padding: 16px;
+    }
+    .mini-site .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--border-visible); margin-bottom: 12px; }
+    .mini-site .bar { height: 5px; background: var(--border-visible); margin-bottom: 8px; }
+    .mini-site .bar.w1 { width: 55%; }
+    .mini-site .bar.w2 { width: 85%; }
+    .mini-site .bar.w3 { width: 70%; }
+    .in-panel {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 4px 8px;
+      background: var(--text-display);
+      color: var(--black);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: .06em;
+    }
+
+    /* ---- Marquee ---- */
+    .ticker { border-block: 1px solid var(--border); overflow: hidden; }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: slide 28s linear infinite;
+    }
+    .ticker-track span {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      padding: 14px 24px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+    .ticker-track span::after { content: '•'; color: var(--accent); }
+    @keyframes slide { to { transform: translateX(-50%); } }
+
+    /* ---- Sections ---- */
+    section { padding: 112px 0; }
+    .sec-head { max-width: 680px; margin-bottom: 56px; }
+    .sec-head h2 {
+      margin: 16px 0 0;
+      font-family: var(--display);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -.03em;
+      color: var(--text-display);
+    }
+    .sec-head p { margin: 20px 0 0; max-width: 560px; color: var(--text-secondary); }
+
+    .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+    .feature { position: relative; min-height: 200px; padding: 32px; background: var(--black); }
+    .feature .num { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+    .feature h3 {
+      margin: 32px 0 8px;
+      font-family: var(--mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--text-display);
+    }
+    .feature p { margin: 0; color: var(--text-secondary); }
+
+    .steps { border-top: 1px solid var(--border); }
+    .step {
+      display: grid;
+      grid-template-columns: 80px 1fr 1.4fr;
+      gap: 24px;
+      align-items: start;
+      padding: 32px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step .num { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--text-display); }
+    .step h3 { margin: 0; font-family: var(--mono); font-size: 13px; letter-spacing: .06em; color: var(--text-display); }
+    .step p { margin: 0; color: var(--text-secondary); }
+    code { font-family: var(--mono); font-size: .92em; color: var(--text-display); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+    .list-block { border-top: 1px solid var(--border); }
+    .list-row {
+      display: grid;
+      grid-template-columns: minmax(180px, .8fr) 1.2fr;
+      gap: 24px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .list-row .label { color: var(--text-display); }
+    .limits .list-row .label { color: var(--warning, #d4a843); }
+    .note { margin-top: 24px; padding: 16px; border: 1px solid var(--border-visible); background: var(--surface); }
+    .note .label { color: var(--text-display); }
+
+    /* ---- Footer ---- */
+    footer { border-top: 1px solid var(--border); padding: 48px 0 64px; }
+    footer .shell { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 24px; }
+    footer .foot-brand { display: flex; align-items: center; gap: 10px; }
+    .foot-links { display: flex; gap: 24px; }
+    .foot-links a { text-decoration: none; }
+    .foot-links a:hover { color: var(--text-display); }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 980px) {
+      .showcase, .two-col { grid-template-columns: 1fr; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .site-nav { display: none; }
+      .hero { padding: 80px 0 64px; }
+      section { padding: 80px 0; }
+    }
+    @media (max-width: 640px) {
+      .shell { width: min(100% - 32px, 1200px); }
+      .features { grid-template-columns: 1fr; }
+      .mock-stage { height: 360px; }
+      .mock-page { display: none; }
+      .panel { width: 100%; flex: 1; }
+      .step { grid-template-columns: 48px 1fr; gap: 12px; }
+      .step p { grid-column: 2; }
+      .list-row { grid-template-columns: 1fr; gap: 4px; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .ticker-track { animation: none; }
+      * { transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-head">
+    <div class="shell">
+      <a class="site-brand" href="#ust" aria-label="T-Sidebar ana sayfa">
+        <span class="mark"><img src="icons/icon48.png" alt=""></span>
+        <span class="label">T-SIDEBAR</span>
+      </a>
+      <nav class="site-nav" aria-label="Ana menü">
+        <a href="#ozellikler">ÖZELLİKLER</a>
+        <a href="#kurulum">KURULUM</a>
+        <a href="#ayarlar">İZİNLER</a>
+        <a href="#sinirlar">SINIRLAR</a>
+        <a class="nav-gh" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ust">
+    <div class="hero">
+      <div class="shell hero-inner">
+        <div class="eyebrow"><span class="dot" aria-hidden="true"></span><span class="label">CHROME / BRAVE · MV3 UZANTISI · V1.0.0</span></div>
+        <h1>T-SIDEBAR<span class="dot" aria-hidden="true"></span></h1>
+        <p class="tagline">Sitelerini tarayıcının yan panelinde tut. Tek tıkla aç, PC veya mobil görünümde gez. Yeni pencere yok.</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#kurulum">UZANTIYI YÜKLE <span aria-hidden="true">↓</span></a>
+          <a class="btn" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer">KAYNAK KOD <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span class="label">YAN PANEL</span>
+          <span class="label">PC + MOBİL</span>
+          <span class="label">TR + EN</span>
+          <span class="label">ÜCRETSİZ / AÇIK KAYNAK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="shell showcase" aria-label="Uzantı arayüzü önizlemeleri">
+      <article class="mock">
+        <div class="mock-bar"><span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-url">chrome://extensions</span></div>
+        <div class="mock-stage">
+          <div class="mock-page" aria-hidden="true">
+            <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+            <div class="bar w4"></div><div class="bar w2"></div><div class="bar w1"></div>
+          </div>
+          <aside class="panel">
+            <div class="panel-head">
+              <div class="panel-brand"><img src="icons/icon48.png" alt=""><span class="label white">T-SIDEBAR / SİTELER</span></div>
+              <span class="panel-add label">+ EKLE</span>
+            </div>
+            <div class="panel-metric">
+              <span class="label">KAYITLI SİTELER</span>
+              <div class="panel-count">06</div>
+            </div>
+            <div class="panel-filter label">ARA</div>
+            <div class="panel-list">
+              <div class="site"><img src="https://www.google.com/s2/favicons?domain=github.com&sz=64" alt=""><div><div class="st">GitHub</div><div class="sh">github.com</div></div><span class="tag">PC</span></div>
+              <div class="site"><img src="https://www.google.com/s2/favicons?domain=youtube.com&sz=64" alt=""><div><div class="st">YouTube</div><div class="sh">youtube.com</div></div><span class="tag mob">MOBİL</span></div>
+              <div class="site"><img src="https://www.google.com/s2/favicons?domain=developer.mozilla.org&sz=64" alt=""><div><div class="st">MDN Web Docs</div><div class="sh">developer.mozilla.org</div></div><span class="tag">PC</span></div>
+              <div class="site"><img src="https://www.google.com/s2/favicons?domain=news.ycombinator.com&sz=64" alt=""><div><div class="st">Hacker News</div><div class="sh">news.ycombinator.com</div></div><span class="tag">PC</span></div>
+              <div class="site"><img src="https://www.google.com/s2/favicons?domain=openai.com&sz=64" alt=""><div><div class="st">OpenAI</div><div class="sh">openai.com</div></div><span class="tag mob">MOBİL</span></div>
+            </div>
+            <div class="panel-footer"><span class="label">GELİŞTİRİCİ</span><span class="label white">TAROXZEN ↗</span><span class="label" style="margin-left:auto">V1.0.0</span></div>
+          </aside>
+        </div>
+        <div class="mock-caption"><span class="label">01 / LİSTE</span><span class="label">FAVICON + KLASÖR + ARAMA</span></div>
+      </article>
+
+      <article class="mock">
+        <div class="mock-bar"><span class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="mock-url">https://github.com/taroxzen</span></div>
+        <div class="mock-stage">
+          <div class="mock-page" aria-hidden="true">
+            <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+            <div class="bar w4"></div><div class="bar w2"></div><div class="bar w1"></div>
+          </div>
+          <aside class="panel">
+            <div class="viewer-bar">
+              <span class="label">LİSTE</span>
+              <span class="title label white">github.com</span>
+              <span class="label">GERİ</span><span class="label">İLERİ</span><span class="label">YENİLE</span><span class="label">SEKME</span>
+            </div>
+            <div class="viewer-body">
+              <div class="mini-site" aria-hidden="true">
+                <div class="avatar"></div>
+                <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+              </div>
+              <span class="in-panel">PANEL İÇİNDE</span>
+            </div>
+          </aside>
+        </div>
+        <div class="mock-caption"><span class="label">02 / GÖRÜNTÜLEYİCİ</span><span class="label">GERİ · İLERİ · YENİLE · SEKME</span></div>
+      </article>
+    </div>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>TEK PANEL</span><span>PC / MOBİL</span><span>YENİ PENCERE YOK</span><span>KLASÖRLER</span><span>JSON İÇE / DIŞA AKTAR</span><span>TR / EN</span>
+        <span>TEK PANEL</span><span>PC / MOBİL</span><span>YENİ PENCERE YOK</span><span>KLASÖRLER</span><span>JSON İÇE / DIŞA AKTAR</span><span>TR / EN</span>
+      </div>
+    </div>
+
+    <section id="ozellikler">
+      <div class="shell">
+        <div class="sec-head">
+          <span class="label">01 / ÖZELLİKLER</span>
+          <h2>Sekme değil,<br>panel.</h2>
+          <p>T-Sidebar, sık kullandığın siteleri tarayıcı penceresinden çıkmadan yan panelde tutar. Her site kendi logosuyla listelenir.</p>
+        </div>
+        <div class="features">
+          <article class="feature"><span class="num">01</span><h3>YAN PANELDE SİTE</h3><p>Logoya tıkla, site aynı panelin içinde açılsın. Ayrı pencere veya pencere içinde pencere yok.</p></article>
+          <article class="feature"><span class="num">02</span><h3>PC / MOBİL GÖRÜNÜM</h3><p>Her site için görünümü seç. Mobil mod panel içindeki tüm isteklerde mobil User-Agent kullanır.</p></article>
+          <article class="feature"><span class="num">03</span><h3>HIZLI EKLEME</h3><p>Araç çubuğu simgesi, <code>Alt+Shift+S</code> veya sağ tık menüsüyle sayfa ve bağlantı ekle.</p></article>
+          <article class="feature"><span class="num">04</span><h3>KLASÖR + ARAMA</h3><p>Siteleri klasörlere topla, panel içinde ara. Liste uzasın, düzen bozulmasın.</p></article>
+          <article class="feature"><span class="num">05</span><h3>JSON AKTARIMI</h3><p>Ayarlar'dan listeyi JSON olarak dışa aktar veya başka cihazda içe aktar.</p></article>
+          <article class="feature"><span class="num">06</span><h3>İKİ DİL</h3><p>Türkçe ve İngilizce. Bağlam menüsü başlıkları ve panel metinleri dil seçimini izler.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="kurulum">
+      <div class="shell">
+        <div class="sec-head">
+          <span class="label">02 / KURULUM</span>
+          <h2>Üç adım,<br>mağaza yok.</h2>
+          <p>Uzantı henüz Web Store'da değil. Kaynak koddan paketlenmemiş uzantı olarak yükleyebilirsin.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="num">01</span><h3>ADRESİ AÇ</h3><p><code>chrome://extensions</code> veya <code>brave://extensions</code> adresine git.</p></div>
+          <div class="step"><span class="num">02</span><h3>GELİŞTİRİCİ MODU</h3><p>Sayfanın sağ üstündeki <strong>Geliştirici modu</strong> anahtarını aç.</p></div>
+          <div class="step"><span class="num">03</span><h3>KLASÖRÜ SEÇ</h3><p><strong>Paketlenmemiş uzantı yükle</strong> düğmesine tıkla ve bu deponun klasörünü seç.</p></div>
+        </div>
+        <div class="note"><span class="label">KULLANIM</span><p class="mono dim" style="margin:8px 0 0">ARAÇ ÇUBUĞU SİMGESİ → ALT+SHIFT+S → + EKLE → LOGOYA TIKLA → LİSTEYE DÖN</p></div>
+      </div>
+    </section>
+
+    <section id="ayarlar">
+      <div class="shell two-col">
+        <div>
+          <div class="sec-head" style="margin-bottom:32px">
+            <span class="label">03 / İZİNLER</span>
+            <h2>Ne<br>ister?</h2>
+            <p>İzinler, panel ve site görünümü için gereken en küçük kümeyle sınırlıdır.</p>
+          </div>
+          <div class="list-block">
+            <div class="list-row"><span class="label">sidePanel</span><span>Panel arayüzü.</span></div>
+            <div class="list-row"><span class="label">contextMenus</span><span>Sağ tıkla ekleme.</span></div>
+            <div class="list-row"><span class="label">storage</span><span>Kayıtlı siteler ve görünüm modu.</span></div>
+            <div class="list-row"><span class="label">tabs</span><span>Açık sekmeyi ekleme, yeni sekmede açma.</span></div>
+            <div class="list-row"><span class="label">webNavigation</span><span>Panel içindeki bağlantıları izleme.</span></div>
+            <div class="list-row"><span class="label">declarativeNetRequest</span><span>Çerçeve başlıklarını kaldırma, mobil UA ayarı.</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec-head" style="margin-bottom:32px">
+            <span class="label">04 / VERİ KAYNAKLARI</span>
+            <h2>Nereden<br>gelir?</h2>
+          </div>
+          <div class="list-block">
+            <div class="list-row"><span class="label">FAVICON</span><span>Google favicon servisi; yedek olarak sitenin <code>/favicon.ico</code> dosyası.</span></div>
+            <div class="list-row"><span class="label">FONT</span><span>Space Grotesk, Space Mono ve Doto — Google Fonts üzerinden.</span></div>
+            <div class="list-row"><span class="label">CSP</span><span><code>script-src 'self'</code>; yalnızca font ve görsel kaynaklarına dış izin.</span></div>
+            <div class="list-row"><span class="label">VERİ</span><span>Site listesi tarayıcıda, <code>chrome.storage</code> içinde tutulur. Sunucu yok.</span></div>
+          </div>
+          <div class="note"><span class="label">GEREKSİNİM</span><p class="mono dim" style="margin:8px 0 0">CHROME / BRAVE 114+ · MANIFEST V3</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sinirlar" class="limits">
+      <div class="shell two-col">
+        <div>
+          <div class="sec-head" style="margin-bottom:32px">
+            <span class="label">05 / SINIRLAR</span>
+            <h2>Dürüst<br>sınırlar.</h2>
+            <p>Bazı siteler gömülmeyi reddeder. Bu uzantı tarayıcı kurallarını aşmaz; bilinen sınırlar aşağıda.</p>
+          </div>
+        </div>
+        <div class="list-block">
+          <div class="list-row"><span class="label">FRAME BaşlıKLARI</span><span><code>X-Frame-Options</code> ve <code>CSP</code>, açık sekme istekleri için kaldırılır. CSP kaldırma, ilgili yanıtlardaki script kısıtlarını da kaldırır.</span></div>
+          <div class="list-row"><span class="label">FRAME KIRICILAR</span><span>Gömülmeyi algılayan siteler açılmayı reddedebilir.</span></div>
+          <div class="list-row"><span class="label">SERVICE WORKER</span><span>Bazı yanıtlar eski çerçeve başlıklarını korur; her zaman düzeltilmez.</span></div>
+          <div class="list-row"><span class="label">ÇEREZLER</span><span>Üçüncü taraf çerez kuralları ve <code>SameSite</code> giriş akışlarını bozabilir. <code>SEKME</code> düğmesini kullan.</span></div>
+          <div class="list-row"><span class="label">MOBİL MOD</span><span>Genişlik + User-Agent taklididir. Tam DevTools emülasyonu değildir; sıkı bot kontrolü farklı davranabilir.</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">
+      <div class="foot-brand"><span class="mark"><img src="icons/icon48.png" alt=""></span><span class="label white">T-SIDEBAR</span><span class="label">/ V1.0.0</span></div>
+      <div class="foot-links">
+        <a class="label" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer">GELİŞTİRİCİ: TAROXZEN ↗</a>
+        <a class="label" href="#ust">YUKARI ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

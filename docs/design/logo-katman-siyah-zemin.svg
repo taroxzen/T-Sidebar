@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Katman logo, tam siyah zemin">
+  <rect width="512" height="512" fill="#0A0A0B"/>
+  <circle cx="256" cy="256" r="176" fill="none" stroke="#242428" stroke-width="2"/>
+  <path d="M256 44 L468 256 L256 468 L44 256 Z" fill="#E8E8EC"/>
+  <path d="M256 88 L424 256 L256 424 L88 256 Z" fill="#0A0A0B"/>
+  <path d="M256 132 L380 256 L256 380 L132 256 Z" fill="#8E8E96"/>
+  <path d="M256 168 L344 256 L256 344 L168 256 Z" fill="#E8E8EC"/>
+</svg>
