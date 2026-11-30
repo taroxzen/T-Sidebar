@@ -15,6 +15,7 @@ const closedFolders = new Set();
 let activeSite = null;
 let navStack = [];
 let navIndex = -1;
+let bravePanel = false;
 
 function send(msg) {
   return browserApi.runtime.sendMessage(msg);
@@ -195,13 +196,33 @@ function currentUrl() {
   return activeSite ? navStack[navIndex] || activeSite.url : '';
 }
 
-function reportFrameState() {
+async function reportFrameState() {
+  let windowId = null;
+  try {
+    const win = await browserApi.windows.getCurrent();
+    windowId = win.id;
+  } catch {}
   return send({
     type: 'frame-state',
     active: !!activeSite,
     url: currentUrl(),
     mode: activeSite && activeSite.viewMode === 'mobile' ? 'mobile' : 'desktop',
+    windowId,
+    brave: bravePanel,
   }).catch(() => {});
+}
+
+function reportInactive() {
+  return send({ type: 'frame-state', active: false, brave: bravePanel }).catch(() => {});
+}
+
+async function detectBrave() {
+  try {
+    if (navigator.brave && typeof navigator.brave.isBrave === 'function') {
+      return !!(await navigator.brave.isBrave());
+    }
+  } catch {}
+  return /Brave\//i.test(navigator.userAgent || '');
 }
 
 function loadFrame(url) {
@@ -213,7 +234,7 @@ function loadFrame(url) {
   frame.setAttribute('src', url);
 }
 
-function openInPanel(site) {
+async function openInPanel(site) {
   activeSite = site;
   navStack = [site.url];
   navIndex = 0;
@@ -223,8 +244,8 @@ function openInPanel(site) {
   viewer.hidden = false;
   updateNavButtons();
   setStatus('');
+  await reportFrameState();
   loadFrame(site.url);
-  reportFrameState();
 }
 
 function closeViewer() {
@@ -271,24 +292,25 @@ document.getElementById('open-options').addEventListener('click', () => {
 
 document.getElementById('view-list').addEventListener('click', closeViewer);
 
-viewBack.addEventListener('click', () => {
+viewBack.addEventListener('click', async () => {
   if (navIndex <= 0) return;
   navIndex -= 1;
-  loadFrame(navStack[navIndex]);
   updateNavButtons();
-  reportFrameState();
+  await reportFrameState();
+  loadFrame(navStack[navIndex]);
 });
 
-viewForward.addEventListener('click', () => {
+viewForward.addEventListener('click', async () => {
   if (navIndex >= navStack.length - 1) return;
   navIndex += 1;
-  loadFrame(navStack[navIndex]);
   updateNavButtons();
-  reportFrameState();
+  await reportFrameState();
+  loadFrame(navStack[navIndex]);
 });
 
-document.getElementById('view-reload').addEventListener('click', () => {
+document.getElementById('view-reload').addEventListener('click', async () => {
   if (!activeSite) return;
+  await reportFrameState();
   loadFrame(currentUrl());
 });
 
@@ -308,9 +330,12 @@ browserApi.runtime.onMessage.addListener((msg) => {
   reportFrameState();
 });
 
-window.addEventListener('pagehide', () => {
-  send({ type: 'frame-state', active: false }).catch(() => {});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) reportInactive();
+  else if (activeSite) reportFrameState();
 });
+
+window.addEventListener('pagehide', reportInactive);
 
 browserApi.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
@@ -324,5 +349,6 @@ browserApi.storage.onChanged.addListener(async (changes, area) => {
 (async () => {
   await initI18n();
   applyI18n();
+  bravePanel = await detectBrave();
   await load();
 })();

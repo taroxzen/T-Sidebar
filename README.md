@@ -52,8 +52,8 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
 3. Firefox 115 veya üstü gerekir.
 
 > [!TIP]
-> 📦 Hazır paketler: [`T-Sidebar-v1.1.0-Chrome.zip`](release/T-Sidebar-v1.1.0-Chrome.zip) · [`T-Sidebar-v1.1.0-Firefox.xpi`](release/T-Sidebar-v1.1.0-Firefox.xpi)
-> 🧪 Kaynak paket: [`T-Sidebar-v1.1.0-Source.zip`](release/T-Sidebar-v1.1.0-Source.zip)
+> 📦 Hazır paketler: [`T-Sidebar-v1.2.0-Chrome.zip`](release/T-Sidebar-v1.2.0-Chrome.zip) · [`T-Sidebar-v1.2.0-Firefox.xpi`](release/T-Sidebar-v1.2.0-Firefox.xpi)
+> 🧪 Kaynak paket: [`T-Sidebar-v1.2.0-Source.zip`](release/T-Sidebar-v1.2.0-Source.zip)
 
 ## Proje yapısı
 
@@ -102,7 +102,8 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
 - `tabs` — açık sekmeyi ekleme, sayfayı yeni sekmede açma.
 - `webNavigation` — panel içinde tıklanan bağlantıları izleme.
 - `declarativeNetRequestWithHostAccess` + `<all_urls>` — açık sekmede çerçeve
-  başlıklarını kaldırma, site başına mobil `User-Agent` ayarlama.
+  başlıklarını kaldırma, site başına mobil `User-Agent` ayarlama. Kurallar
+  sekme kimliği varsa o sekmeyle sınırlıdır.
 - `script-src 'self'`; Google Fonts üzerinden Space Grotesk / Space Mono / Doto izinli.
 
 ## Sınırlar
@@ -116,7 +117,9 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
 - Service worker ile sunulan siteler eski çerçeve başlıklarını koruyabilir;
   o yanıtlar her zaman düzeltilmez.
 - Brave yan paneli istekleri sekme kimliği taşımadığı için çerçeve başlığı
-  kuralları site alan adına göre uygulanır. Panel kapanınca kaldırılır.
+  kuralları site alan adına göre uygulanır. Panel kapanınca, pencere değişince
+  veya tarayıcı açılırken kaldırılır. URL kullanıcı bilgisi içeriyorsa site
+  eklenmez; favicon isteğinde yalnızca origin kullanılır.
 - Üçüncü taraf çerez kuralları ve `SameSite`, panelde giriş akışlarını bozabilir.
   O sayfalarda `SEKME`yi kullan.
 - Mobil görünüm, ekran genişliği ve `User-Agent` taklididir; tam DevTools cihaz
@@ -152,7 +155,7 @@ Chrome / Brave / Edge:
 
 Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `Chrome-Unpacked/manifest.json`. Firefox 115+ is required. The panel uses Firefox's built-in sidebar instead of `chrome.sidePanel`.
 
-Ready packages: [`T-Sidebar-v1.1.0-Chrome.zip`](release/T-Sidebar-v1.1.0-Chrome.zip) · [`T-Sidebar-v1.1.0-Firefox.xpi`](release/T-Sidebar-v1.1.0-Firefox.xpi) · [`T-Sidebar-v1.1.0-Source.zip`](release/T-Sidebar-v1.1.0-Source.zip).
+Ready packages: [`T-Sidebar-v1.2.0-Chrome.zip`](release/T-Sidebar-v1.2.0-Chrome.zip) · [`T-Sidebar-v1.2.0-Firefox.xpi`](release/T-Sidebar-v1.2.0-Firefox.xpi) · [`T-Sidebar-v1.2.0-Source.zip`](release/T-Sidebar-v1.2.0-Source.zip).
 
 **Layout:** `Chrome-Unpacked/` is the loadable extension. `release/` holds versioned packages. `src/` holds extension code, `icons/` the icons, `docs/images/` the screenshots, and `docs/design/` the logo drafts. `CHANGELOG.md` lists releases.
 

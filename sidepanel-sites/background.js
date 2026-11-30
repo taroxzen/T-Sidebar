@@ -7,7 +7,31 @@ const MOBILE_UA =
 
 async function getSites() {
   const data = await chrome.storage.local.get(STORE_KEY);
-  return Array.isArray(data[STORE_KEY]) ? data[STORE_KEY] : [];
+  const sites = Array.isArray(data[STORE_KEY]) ? data[STORE_KEY] : [];
+  let dirty = false;
+  for (const site of sites) {
+    try {
+      const u = new URL(site.url);
+      if (!/^https?:$/.test(u.protocol)) continue;
+      u.hash = '';
+      if (u.username || u.password) {
+        u.username = '';
+        u.password = '';
+      }
+      const clean = u.href;
+      if (clean !== site.url) {
+        site.url = clean;
+        dirty = true;
+      }
+      const favicon = faviconFor(clean);
+      if (site.favicon !== favicon) {
+        site.favicon = favicon;
+        dirty = true;
+      }
+    } catch {}
+  }
+  if (dirty) await setSites(sites);
+  return sites;
 }
 
 async function setSites(sites) {
@@ -18,6 +42,7 @@ function normalizeUrl(raw) {
   try {
     const u = new URL(raw);
     if (!/^https?:$/.test(u.protocol)) return null;
+    if (u.username || u.password) return null;
     u.hash = '';
     return u.href;
   } catch {
@@ -29,7 +54,7 @@ function faviconFor(url) {
   try {
     return (
       'https://www.google.com/s2/favicons?sz=64&domain_url=' +
-      encodeURIComponent(url)
+      encodeURIComponent(new URL(url).origin)
     );
   } catch {
     return '';

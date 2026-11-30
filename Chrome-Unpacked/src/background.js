@@ -23,6 +23,25 @@ async function getSites() {
       site.folderId = null;
       dirty = true;
     }
+    try {
+      const u = new URL(site.url);
+      if (!/^https?:$/.test(u.protocol)) continue;
+      u.hash = '';
+      if (u.username || u.password) {
+        u.username = '';
+        u.password = '';
+      }
+      const clean = u.href;
+      if (clean !== site.url) {
+        site.url = clean;
+        dirty = true;
+      }
+      const favicon = faviconFor(clean);
+      if (site.favicon !== favicon) {
+        site.favicon = favicon;
+        dirty = true;
+      }
+    } catch {}
   }
   if (dirty) await setSites(sites);
   return sites;
@@ -55,6 +74,7 @@ function normalizeUrl(raw) {
   try {
     const u = new URL(raw);
     if (!/^https?:$/.test(u.protocol)) return null;
+    if (u.username || u.password) return null;
     u.hash = '';
     return u.href;
   } catch {
@@ -66,7 +86,7 @@ function faviconFor(url) {
   try {
     return (
       'https://www.google.com/s2/favicons?sz=64&domain_url=' +
-      encodeURIComponent(url)
+      encodeURIComponent(new URL(url).origin)
     );
   } catch {
     return '';
@@ -115,7 +135,7 @@ async function cleanFolders(rawFolders) {
     if (!name) continue;
     const key = name.toLocaleLowerCase();
     if (seenNames.has(key)) continue;
-    let id = String((folder && folder.id) || newId());
+    let id = String((folder && folder.id) || newId()).slice(0, 128) || newId();
     if (seenIds.has(id)) id = newId();
     seenNames.add(key);
     seenIds.add(id);
@@ -137,6 +157,7 @@ async function getFrameState() {
       mode: 'desktop',
       tabId: null,
       windowId: null,
+      brave: false,
     }
   );
 }
@@ -159,14 +180,19 @@ function frameHosts(url) {
   return [...hosts];
 }
 
+function tabScoped(condition, tabId) {
+  if (tabId) condition.tabIds = [tabId];
+  return condition;
+}
+
 async function applyFrameRules(state) {
   const removeRuleIds = [FRAME_RULE_ID, MOBILE_UA_RULE_ID, MOBILE_HOST_UA_RULE_ID];
   const addRules = [];
   const hosts = state.active ? frameHosts(state.url) : [];
+  // Brave side-panel requests carry no tab id. Other browsers do; scope there.
+  const scopedTabId = state.brave ? null : state.tabId;
 
-  if (state.active && hosts.length) {
-    // Brave side-panel requests carry no tab id. Match by sub_frame and host
-    // instead of tabIds so YouTube's frame headers are still removed.
+  if (state.active && hosts.length && (state.brave || state.tabId)) {
     addRules.push({
       id: FRAME_RULE_ID,
       priority: RULE_PRIORITY,
@@ -184,10 +210,13 @@ async function applyFrameRules(state) {
           { header: 'x-content-security-policy', operation: 'remove' },
         ],
       },
-      condition: {
-        resourceTypes: ['sub_frame'],
-        requestDomains: hosts,
-      },
+      condition: tabScoped(
+        {
+          resourceTypes: ['sub_frame'],
+          requestDomains: hosts,
+        },
+        scopedTabId
+      ),
     });
 
     if (state.mode === 'mobile') {
@@ -217,10 +246,13 @@ async function applyFrameRules(state) {
             { header: 'User-Agent', operation: 'set', value: MOBILE_UA },
           ],
         },
-        condition: {
-          resourceTypes: ['sub_frame', 'xmlhttprequest'],
-          requestDomains: hosts,
-        },
+        condition: tabScoped(
+          {
+            resourceTypes: ['sub_frame', 'xmlhttprequest'],
+            requestDomains: hosts,
+          },
+          scopedTabId
+        ),
       });
     }
   }
@@ -294,17 +326,42 @@ async function openPanel() {
   if (hasSidebar) await browserApi.sidebarAction.open();
 }
 
+async function clearFrameStateAndRules() {
+  const cleared = {
+    active: false,
+    url: '',
+    mode: 'desktop',
+    tabId: null,
+    windowId: null,
+    brave: false,
+  };
+  await browserApi.storage.session.set({ frameState: cleared });
+  await applyFrameRules(cleared);
+}
+
 initPanelBehavior();
 
 browserApi.runtime.onInstalled.addListener(() => {
   initPanelBehavior();
   buildMenus();
+  clearFrameStateAndRules();
 });
 
 browserApi.runtime.onStartup.addListener(() => {
   initPanelBehavior();
   buildMenus();
+  clearFrameStateAndRules();
 });
+
+if (browserApi.windows && browserApi.windows.onFocusChanged) {
+  browserApi.windows.onFocusChanged.addListener(async (windowId) => {
+    const state = await getFrameState();
+    if (!state.active || state.windowId === null || state.windowId === undefined) return;
+    if (windowId === -1 || windowId !== state.windowId) {
+      await clearFrameStateAndRules();
+    }
+  });
+}
 
 if (hasSidebar && browserApi.action && browserApi.action.onClicked) {
   browserApi.action.onClicked.addListener(() => {
@@ -326,7 +383,11 @@ browserApi.contextMenus.onClicked.addListener(async (info, tab) => {
 
 browserApi.tabs.onActivated.addListener(async ({ tabId, windowId }) => {
   const state = await getFrameState();
-  if (!state.active || windowId !== state.windowId) return;
+  if (!state.active) return;
+  if (windowId !== state.windowId) {
+    await clearFrameStateAndRules();
+    return;
+  }
   state.tabId = tabId;
   await browserApi.storage.session.set({ frameState: state });
   await applyFrameRules(state);
@@ -340,7 +401,14 @@ browserApi.tabs.onRemoved.addListener(async (tabId) => {
   } catch {}
   const state = await getFrameState();
   if (state.tabId !== tabId) return;
-  const cleared = { active: false, url: '', mode: 'desktop', tabId: null, windowId: null };
+  const cleared = {
+    active: false,
+    url: '',
+    mode: 'desktop',
+    tabId: null,
+    windowId: null,
+    brave: false,
+  };
   await browserApi.storage.session.set({ frameState: cleared });
   await applyFrameRules(cleared);
 });
@@ -349,8 +417,9 @@ browserApi.webNavigation.onCommitted.addListener(async (details) => {
   const state = await getFrameState();
   if (!state.active || details.tabId !== state.tabId) return;
   if (details.frameId === 0 || details.parentFrameId !== -1) return;
-  if (!/^https?:$/.test(new URL(details.url).protocol)) return;
-  browserApi.runtime.sendMessage({ type: 'frame-navigated', url: details.url }).catch(() => {});
+  const url = normalizeUrl(details.url);
+  if (!url) return;
+  browserApi.runtime.sendMessage({ type: 'frame-navigated', url }).catch(() => {});
 });
 
 browserApi.tabs.onCreated.addListener(async (tab) => {
@@ -370,6 +439,19 @@ browserApi.commands.onCommand.addListener(async (command) => {
 });
 
 browserApi.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+  if (!msg || typeof msg !== 'object') {
+    sendResponse({ ok: false });
+    return true;
+  }
+  if (
+    sender &&
+    sender.id &&
+    browserApi.runtime.id &&
+    sender.id !== browserApi.runtime.id
+  ) {
+    sendResponse({ ok: false });
+    return true;
+  }
   (async () => {
     await initI18n();
     switch (msg.type) {
@@ -450,12 +532,14 @@ browserApi.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       case 'frame-state': {
         const [tab] = await browserApi.tabs.query({ active: true, lastFocusedWindow: true });
+        const url = msg.active ? normalizeUrl(msg.url) : '';
         const state = {
-          active: !!msg.active,
-          url: msg.active ? String(msg.url || '') : '',
+          active: !!msg.active && !!url,
+          url: url || '',
           mode: msg.mode === 'mobile' ? 'mobile' : 'desktop',
           tabId: tab ? tab.id : null,
-          windowId: tab ? tab.windowId : null,
+          windowId: Number.isInteger(msg.windowId) ? msg.windowId : tab ? tab.windowId : null,
+          brave: !!msg.brave,
         };
         await browserApi.storage.session.set({ frameState: state });
         await applyFrameRules(state);
@@ -510,12 +594,16 @@ browserApi.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         }
         const folders = await cleanFolders(msg.folders);
         const folderIds = new Set(folders.map((f) => f.id));
+        const seenIds = new Set();
         const clean = msg.sites
           .map((s) => {
             const url = normalizeUrl(s && s.url);
             if (!url) return null;
+            let id = typeof s.id === 'string' ? s.id.slice(0, 128) : '';
+            if (!id || seenIds.has(id)) id = newId();
+            seenIds.add(id);
             return {
-              id: s.id || newId(),
+              id,
               url,
               title: String(s.title || new URL(url).hostname).slice(0, 120),
               favicon: faviconFor(url),

@@ -1,5 +1,17 @@
 # Değişiklik kaydı / Changelog
 
+## 1.2.0
+
+- YouTube ve benzeri sitelerde başlık kaldırma kuralı iframe yüklenmeden önce uygulanıyor.
+- Brave tespiti eklendi; diğer tarayıcılarda kurallar sekme kimliğiyle sınırlı.
+- Panel gizlenince, pencere değişince veya tarayıcı açılırken geçici DNR kuralları temizleniyor.
+- iframe izinleri daraltıldı; kamera, mikrofon, konum ve clipboard-write kaldırıldı.
+- YouTube oynatma uyumluluğu için `encrypted-media`, `picture-in-picture`, `autoplay` ve `allowfullscreen` eklendi.
+- Favicon isteğinde yalnızca site origin'i gönderiliyor; URL kullanıcı bilgisi reddediliyor.
+- DNR kuralları artık yalnızca güvenilir uzantı mesajlarıyla kuruluyor.
+- İçe aktarılan site ve klasör kimlikleri doğrulanıyor.
+- Güvenlik ve izin dokümanları güncellendi.
+
 ## 1.1.0
 
 - Brave yan panelinde YouTube ve benzeri sitelerin açılmaması düzeltildi.
