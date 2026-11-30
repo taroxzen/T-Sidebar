@@ -1,5 +1,7 @@
-importScripts('browser-api.js');
-importScripts('i18n.js');
+if (typeof importScripts === 'function') {
+  importScripts('browser-api.js');
+  importScripts('i18n.js');
+}
 
 const STORE_KEY = 'sites';
 const FOLDER_KEY = 'folders';

@@ -82,7 +82,7 @@ Firefox için: `about:debugging#/runtime/this-firefox` adresini aç, **Geçici E
 
 ## İzinler
 
-- `sidePanel` — panel arayüzü.
+- `sidePanel` — panel arayüzü (Chrome/Brave). Firefox `sidebar_action` kullanır.
 - `contextMenus` — sağ tıkla ekleme.
 - `storage` — kayıtlı siteler, klasörler, dil ve site başına görünüm modu.
 - `tabs` — açık sekmeyi ekleme, sayfayı yeni sekmede açma.
