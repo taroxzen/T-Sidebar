@@ -10,7 +10,9 @@ const MOBILE_UA =
   '(KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
 const FRAME_RULE_ID = 1;
 const MOBILE_UA_RULE_ID = 2;
+const MOBILE_HOST_UA_RULE_ID = 3;
 const MOBILE_TAB_RULE_BASE = 1000000;
+const RULE_PRIORITY = 100;
 
 async function getSites() {
   const data = await browserApi.storage.local.get(STORE_KEY);
@@ -147,33 +149,68 @@ function hostOfUrl(url) {
   }
 }
 
-async function applyFrameRules(state) {
-  const removeRuleIds = [FRAME_RULE_ID, MOBILE_UA_RULE_ID];
-  const addRules = [];
-  const host = hostOfUrl(state.url);
+function frameHosts(url) {
+  const host = hostOfUrl(url);
+  if (!host) return [];
+  const hosts = new Set([host]);
+  // Bare and www hosts can produce different request domains; cover both.
+  if (host.startsWith('www.')) hosts.add(host.slice(4));
+  else hosts.add('www.' + host);
+  return [...hosts];
+}
 
-  if (state.active && state.tabId && host) {
+async function applyFrameRules(state) {
+  const removeRuleIds = [FRAME_RULE_ID, MOBILE_UA_RULE_ID, MOBILE_HOST_UA_RULE_ID];
+  const addRules = [];
+  const hosts = state.active ? frameHosts(state.url) : [];
+
+  if (state.active && hosts.length) {
+    // Brave side-panel requests carry no tab id. Match by sub_frame and host
+    // instead of tabIds so YouTube's frame headers are still removed.
     addRules.push({
       id: FRAME_RULE_ID,
-      priority: 1,
+      priority: RULE_PRIORITY,
       action: {
         type: 'modifyHeaders',
+        requestHeaders: [
+          { header: 'Cache-Control', operation: 'set', value: 'no-cache' },
+          { header: 'Pragma', operation: 'set', value: 'no-cache' },
+        ],
         responseHeaders: [
           { header: 'x-frame-options', operation: 'remove' },
+          { header: 'frame-options', operation: 'remove' },
           { header: 'content-security-policy', operation: 'remove' },
+          { header: 'content-security-policy-report-only', operation: 'remove' },
+          { header: 'x-content-security-policy', operation: 'remove' },
         ],
       },
       condition: {
-        tabIds: [state.tabId],
         resourceTypes: ['sub_frame'],
-        requestDomains: [host],
+        requestDomains: hosts,
       },
     });
 
     if (state.mode === 'mobile') {
+      if (state.tabId) {
+        addRules.push({
+          id: MOBILE_UA_RULE_ID,
+          priority: RULE_PRIORITY,
+          action: {
+            type: 'modifyHeaders',
+            requestHeaders: [
+              { header: 'User-Agent', operation: 'set', value: MOBILE_UA },
+            ],
+          },
+          condition: {
+            tabIds: [state.tabId],
+            resourceTypes: ['sub_frame', 'xmlhttprequest'],
+          },
+        });
+      }
+      // Host-based rule covers Brave side-panel requests without a tab id.
       addRules.push({
-        id: MOBILE_UA_RULE_ID,
-        priority: 1,
+        id: MOBILE_HOST_UA_RULE_ID,
+        priority: RULE_PRIORITY,
         action: {
           type: 'modifyHeaders',
           requestHeaders: [
@@ -181,8 +218,8 @@ async function applyFrameRules(state) {
           ],
         },
         condition: {
-          tabIds: [state.tabId],
           resourceTypes: ['sub_frame', 'xmlhttprequest'],
+          requestDomains: hosts,
         },
       });
     }

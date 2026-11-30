@@ -52,8 +52,8 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
 3. Firefox 115 veya üstü gerekir.
 
 > [!TIP]
-> 📦 Hazır paketler: [`T-Sidebar-v1.0.0-Chrome.zip`](release/T-Sidebar-v1.0.0-Chrome.zip) · [`T-Sidebar-v1.0.0-Firefox.xpi`](release/T-Sidebar-v1.0.0-Firefox.xpi)
-> 🧪 Kaynak paket: [`T-Sidebar-v1.0.0-Source.zip`](release/T-Sidebar-v1.0.0-Source.zip)
+> 📦 Hazır paketler: [`T-Sidebar-v1.1.0-Chrome.zip`](release/T-Sidebar-v1.1.0-Chrome.zip) · [`T-Sidebar-v1.1.0-Firefox.xpi`](release/T-Sidebar-v1.1.0-Firefox.xpi)
+> 🧪 Kaynak paket: [`T-Sidebar-v1.1.0-Source.zip`](release/T-Sidebar-v1.1.0-Source.zip)
 
 ## Proje yapısı
 
@@ -115,6 +115,8 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
   reddedebilir.
 - Service worker ile sunulan siteler eski çerçeve başlıklarını koruyabilir;
   o yanıtlar her zaman düzeltilmez.
+- Brave yan paneli istekleri sekme kimliği taşımadığı için çerçeve başlığı
+  kuralları site alan adına göre uygulanır. Panel kapanınca kaldırılır.
 - Üçüncü taraf çerez kuralları ve `SameSite`, panelde giriş akışlarını bozabilir.
   O sayfalarda `SEKME`yi kullan.
 - Mobil görünüm, ekran genişliği ve `User-Agent` taklididir; tam DevTools cihaz
@@ -150,7 +152,7 @@ Chrome / Brave / Edge:
 
 Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `Chrome-Unpacked/manifest.json`. Firefox 115+ is required. The panel uses Firefox's built-in sidebar instead of `chrome.sidePanel`.
 
-Ready packages: [`T-Sidebar-v1.0.0-Chrome.zip`](release/T-Sidebar-v1.0.0-Chrome.zip) · [`T-Sidebar-v1.0.0-Firefox.xpi`](release/T-Sidebar-v1.0.0-Firefox.xpi) · [`T-Sidebar-v1.0.0-Source.zip`](release/T-Sidebar-v1.0.0-Source.zip).
+Ready packages: [`T-Sidebar-v1.1.0-Chrome.zip`](release/T-Sidebar-v1.1.0-Chrome.zip) · [`T-Sidebar-v1.1.0-Firefox.xpi`](release/T-Sidebar-v1.1.0-Firefox.xpi) · [`T-Sidebar-v1.1.0-Source.zip`](release/T-Sidebar-v1.1.0-Source.zip).
 
 **Layout:** `Chrome-Unpacked/` is the loadable extension. `release/` holds versioned packages. `src/` holds extension code, `icons/` the icons, `docs/images/` the screenshots, and `docs/design/` the logo drafts. `CHANGELOG.md` lists releases.
 

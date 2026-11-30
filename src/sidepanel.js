@@ -308,6 +308,10 @@ browserApi.runtime.onMessage.addListener((msg) => {
   reportFrameState();
 });
 
+window.addEventListener('pagehide', () => {
+  send({ type: 'frame-state', active: false }).catch(() => {});
+});
+
 browserApi.storage.onChanged.addListener(async (changes, area) => {
   if (area !== 'local') return;
   if (changes.lang) {

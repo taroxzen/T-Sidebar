@@ -1,5 +1,14 @@
 # Değişiklik kaydı / Changelog
 
+## 1.1.0
+
+- Brave yan panelinde YouTube ve benzeri sitelerin açılmaması düzeltildi.
+- Çerçeve başlığı kaldırma kuralları sekme kimliğine bağlı olmadan çalışıyor.
+- `X-Frame-Options`, CSP ve report-only CSP başlıkları birlikte kaldırılıyor.
+- `www` ve kök alan adları için yönlendirme uyumluluğu eklendi.
+- Mobil görünüm User-Agent kuralı Brave yan panelinde de uygulanıyor.
+- Panel kapanınca geçici DNR kuralları temizleniyor.
+
 ## 1.0.0
 
 - İlk kararlı sürüm.
