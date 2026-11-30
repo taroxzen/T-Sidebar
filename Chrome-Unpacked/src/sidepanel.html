@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>T-Sidebar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Doto:wght@400;700&family=Space+Grotesk:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="head">
+    <div class="brand"><img class="brand-logo" src="../icons/icon48.png" alt=""><span class="label" data-i18n="brandPanel">T-SIDEBAR / SİTELER</span></div>
+    <div class="head-actions">
+      <button id="add-current" class="ghost add" data-i18n="addCurrent" data-i18n-title="addCurrent" title="+ EKLE">+ EKLE</button>
+      <a class="gh-link" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer" data-i18n-title="developerLink" data-i18n-aria-label="developerLink" title="GELİŞTİRİCİ: TAROXZEN" aria-label="GELİŞTİRİCİ: TAROXZEN">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <button id="open-options" class="ghost icon-btn" data-i18n-title="settings" data-i18n-aria-label="settings" title="AYARLAR" aria-label="AYARLAR">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"></path>
+          <circle cx="12" cy="12" r="3.2"></circle>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="browser">
+    <section class="metric">
+      <span class="label" data-i18n="savedSites">KAYITLI SİTELER</span>
+      <div class="hero" id="count">00</div>
+    </section>
+
+    <div class="filter">
+      <label class="label" for="search" data-i18n="filter">ARA</label>
+      <input id="search" type="search" data-i18n-placeholder="filterPlaceholder" placeholder="SİTE ARA">
+    </div>
+
+    <main id="list" aria-live="polite"></main>
+
+    <footer class="dev">
+      <span class="label" data-i18n="developer">GELİŞTİRİCİ</span>
+      <a class="dev-link" href="https://github.com/taroxzen" target="_blank" rel="noopener noreferrer">TAROXZEN <span aria-hidden="true">↗</span></a>
+      <span class="label dev-version">V1.0.0</span>
+    </footer>
+  </div>
+
+  <section id="viewer" class="viewer" hidden>
+    <div class="viewer-bar">
+      <button id="view-list" class="ghost tiny" data-i18n="backToList" data-i18n-title="backToList" title="LİSTE">LİSTE</button>
+      <span id="view-title" class="label view-title"></span>
+      <div class="viewer-actions">
+        <button id="view-back" class="ghost tiny" data-i18n="frameBack" data-i18n-title="frameBack" title="GERİ">GERİ</button>
+        <button id="view-forward" class="ghost tiny" data-i18n="frameForward" data-i18n-title="frameForward" title="İLERİ">İLERİ</button>
+        <button id="view-reload" class="ghost tiny" data-i18n="frameReload" data-i18n-title="frameReload" title="YENİLE">YENİLE</button>
+        <button id="view-newtab" class="ghost tiny" data-i18n="openInTab" data-i18n-title="openInTab" title="SEKME">SEKME</button>
+      </div>
+    </div>
+    <div class="view-body">
+      <iframe id="site-frame" title="T-Sidebar" allow="camera; microphone; geolocation; clipboard-write; fullscreen"></iframe>
+    </div>
+  </section>
+
+  <div class="status" id="status"></div>
+
+  <script src="browser-api.js"></script>
+  <script src="i18n.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

@@ -38,18 +38,32 @@ Geliştirici: [taroxzen](https://github.com/taroxzen). Bağlantı panel başlı�
 
 ## Kurulum
 
+### Chrome / Brave / Edge
+
 1. `chrome://extensions` (veya `brave://extensions`) adresini aç.
 2. **Geliştirici modu**nu aç.
-3. **Paketlenmemiş uzantı yükle**ye tıkla ve bu klasörü seç.
+3. **Paketlenmemiş uzantı yükle**ye tıkla ve depodaki `Chrome-Unpacked` klasörünü seç.
+4. Araç çubuğu simgesine tıkla veya `Alt+Shift+S` ile paneli aç.
 
-Firefox için: `about:debugging#/runtime/this-firefox` adresini aç, **Geçici Eklenti Yükle**ye tıkla ve bu klasördeki `manifest.json` dosyasını seç. Firefox 115 veya üstü gerekir.
+### Firefox (geçici)
+
+1. `about:debugging#/runtime/this-firefox` adresini aç.
+2. **Geçici Eklenti Yükle**ye tıkla ve `Chrome-Unpacked/manifest.json` dosyasını seç.
+3. Firefox 115 veya üstü gerekir.
+
+> [!TIP]
+> 📦 Hazır paketler: [`T-Sidebar-v1.0.0-Chrome.zip`](release/T-Sidebar-v1.0.0-Chrome.zip) · [`T-Sidebar-v1.0.0-Firefox.xpi`](release/T-Sidebar-v1.0.0-Firefox.xpi)
+> 🧪 Kaynak paket: [`T-Sidebar-v1.0.0-Source.zip`](release/T-Sidebar-v1.0.0-Source.zip)
 
 ## Proje yapısı
 
+- `Chrome-Unpacked/` — doğrudan yüklenebilir uzantı klasörü.
+- `release/` — sürüm paketleri: Chrome zip, Firefox xpi/zip, kaynak zip.
 - `manifest.json` — uzantı bildirimi, kök dizinde kalmalı.
 - `src/` — panel, ayarlar, service worker, stiller ve yardımcı scriptler.
 - `icons/` — uzantı ikonları.
 - `index.html` — tanıtım sayfası.
+- `CHANGELOG.md` — sürüm değişiklikleri.
 - `docs/images/` — README ekran görüntüleri.
 - `docs/design/` — logo tasarımları ve önizleme dosyaları.
 - `sidepanel-sites.zip` / `sidepanel-sites/` — örnek site listesi yedeği ve açılmış hâli.
@@ -128,13 +142,17 @@ Turkish / English UI, `Alt+Shift+S` shortcut.
 
 **Install**
 
+Chrome / Brave / Edge:
+
 1. Open `chrome://extensions` (or `brave://extensions`).
 2. Enable **Developer mode**.
-3. Click **Load unpacked** and select this folder.
+3. Click **Load unpacked** and select the `Chrome-Unpacked` folder in this repository.
 
-For Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `manifest.json` in this folder. Firefox 115+ is required. The panel uses Firefox's built-in sidebar instead of `chrome.sidePanel`.
+Firefox: open `about:debugging#/runtime/this-firefox`, click **Load Temporary Add-on**, and select `Chrome-Unpacked/manifest.json`. Firefox 115+ is required. The panel uses Firefox's built-in sidebar instead of `chrome.sidePanel`.
 
-**Layout:** `manifest.json` stays at the root. Extension code lives in `src/`, icons in `icons/`, screenshots in `docs/images/`, and logo drafts in `docs/design/`.
+Ready packages: [`T-Sidebar-v1.0.0-Chrome.zip`](release/T-Sidebar-v1.0.0-Chrome.zip) · [`T-Sidebar-v1.0.0-Firefox.xpi`](release/T-Sidebar-v1.0.0-Firefox.xpi) · [`T-Sidebar-v1.0.0-Source.zip`](release/T-Sidebar-v1.0.0-Source.zip).
+
+**Layout:** `Chrome-Unpacked/` is the loadable extension. `release/` holds versioned packages. `src/` holds extension code, `icons/` the icons, `docs/images/` the screenshots, and `docs/design/` the logo drafts. `CHANGELOG.md` lists releases.
 
 **Privacy:** site list, folders, and preferences stay in `chrome.storage.local`.
 Favicons come from Google's favicon service; fonts from Google Fonts. No other

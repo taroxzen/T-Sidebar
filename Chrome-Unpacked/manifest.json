@@ -1,0 +1,52 @@
+{
+  "manifest_version": 3,
+  "name": "T-Sidebar",
+  "version": "1.0.0",
+  "description": "Siteleri T-Sidebar yan panelinde kaydet ve masaüstü veya mobil görünümde aç.",
+  "minimum_chrome_version": "114",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "t-sidebar@taroxzen",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": [
+    "sidePanel",
+    "contextMenus",
+    "storage",
+    "tabs",
+    "webNavigation",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:;"
+  },
+  "background": {
+    "service_worker": "src/background.js",
+    "scripts": ["src/browser-api.js", "src/i18n.js", "src/background.js"]
+  },
+  "action": {
+    "default_title": "T-Sidebar",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" }
+  },
+  "side_panel": { "default_path": "src/sidepanel.html" },
+  "sidebar_action": {
+    "default_panel": "src/sidepanel.html",
+    "default_title": "T-Sidebar",
+    "default_icon": { "16": "icons/icon16.png", "48": "icons/icon48.png" },
+    "open_at_install": false
+  },
+  "options_page": "src/options.html",
+  "commands": {
+    "open-panel": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "T-Sidebar panelini aç"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
